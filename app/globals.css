@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #121212;
+  --color-char: #1e1e1e;
+  --color-char-2: #2e2e2e;
+  --color-brand: #e85d2c;
+  --color-brand-2: #f4875a;
+  --color-sand: #f4f1ec;
+  --color-stone: #e7e3dd;
+  --color-wa: #25d366;
+  --font-sans: "Alexandria", "Poppins", system-ui, sans-serif;
+  --font-latin: "Poppins", "Alexandria", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--color-sand);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    cursor: pointer;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-brand {
+    background: var(--color-brand);
+    color: #fff;
+    box-shadow: 0 10px 24px -10px rgb(232 93 44 / 0.8);
+  }
+  .btn-brand:hover { background: #d44f21; }
+  .btn-wa {
+    background: var(--color-wa);
+    color: #fff;
+    box-shadow: 0 10px 24px -10px rgb(37 211 102 / 0.8);
+  }
+  .btn-char { background: var(--color-char); color: #fff; }
+  .btn-ghost { border: 1px solid rgb(255 255 255 / 0.4); color: #fff; }
+  .btn-ghost:hover { background: rgb(255 255 255 / 0.1); }
+  .kicker {
+    display: inline-block;
+    font-family: var(--font-latin);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+  .field {
+    width: 100%;
+    border-radius: 0.9rem;
+    border: 1px solid rgb(18 18 18 / 0.15);
+    background: #fff;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    outline: none;
+  }
+  .field:focus {
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px rgb(232 93 44 / 0.25);
+  }
+}
+
+.brand-line {
+  height: 3px;
+  width: 64px;
+  background: var(--color-brand);
+}
+/* شريط برتقالي بزاوية زي تصميمات نعيم */
+.tag-cut {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0);
+}
+.arrow-mark {
+  width: 0;
+  height: 0;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+  border-right: 18px solid var(--color-brand);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up { animation: fadeUp 0.6s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { animation: none; }
+  html { scroll-behavior: auto; }
+}

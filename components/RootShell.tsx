@@ -1,38 +1,14 @@
-import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import "./globals.css";
-import { SITE } from "@/lib/site";
-import { C } from "@/lib/content";
-import Overlays from "@/components/Overlays";
+import { SITE, type Lang } from "@/lib/site";
+import Overlays from "./Overlays";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE.url),
-  title: C.meta.title,
-  description: C.meta.description,
-  keywords: C.meta.keywords,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "ar_EG",
-    title: C.meta.title,
-    description: C.meta.description,
-    images: [{ url: "/images/v5-offices-smart-village.webp", width: 1080, height: 560, alt: "V5 Business Hub القرية الذكية" }],
-  },
-  robots: { index: true, follow: true },
-};
-
-export const viewport: Viewport = { themeColor: "#121212", width: "device-width", initialScale: 1 };
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
-        />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" />
         {SITE.gtmId && (
           <Script id="gtm" strategy="afterInteractive">
             {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${SITE.gtmId}');`}
@@ -54,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </noscript>
         )}
         {children}
-        <Overlays />
+        <Overlays lang={lang} />
       </body>
     </html>
   );

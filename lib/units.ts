@@ -35,10 +35,17 @@ export const UNITS: Unit[] = [
   { id: "110", kind: "office", floor: "الأول", area: 210, ppm: 160000, total: 33600000 },
 ];
 
-export const KIND_AR: Record<Unit["kind"], string> = {
-  retail: "محل تجاري",
-  fnb: "مطعم / كافيه F&B",
-  office: "مكتب إداري",
+export const KIND: Record<"ar" | "en", Record<Unit["kind"], string>> = {
+  ar: { retail: "محل تجاري", fnb: "مطعم / كافيه F&B", office: "مكتب إداري" },
+  en: { retail: "Retail Shop", fnb: "F&B Unit", office: "Office" },
+};
+
+export const FLOOR_EN: Record<string, string> = {
+  "الأرضي": "Ground",
+  "الأول": "1st",
+  "الثالث": "3rd",
+  "الرابع": "4th",
+  "الخامس": "5th",
 };
 
 // 10% مقدم + 10% بعد 12 شهر + 80% على 4 سنين (48 شهر)

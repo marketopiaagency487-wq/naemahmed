@@ -1,18 +1,22 @@
-# V5 Business Hub – القرية الذكية (Naeem Developments) – Landing Page
-Next.js 16.5 · React 19.3 · Tailwind 4 · عربي RTL · صفحة واحدة + /thank-you (noindex) — نفس ستايل Hava
+# Naeem Developments – Smart Village Landing (V5 + Northside & Arc)
+Next.js 16.5 · React 19.3 · Tailwind 4 · عربي (RTL) + English · ستايل Hava
 
-## قبل الرفع — عدّل `lib/site.ts`
-- `url` → الدومين النهائي (أو env `NEXT_PUBLIC_SITE_URL` على Vercel)
-- `agencyUrl` → رابط موقع One Click (كريديت الفوتر)
-- `gtmId` / `adsId` / `conversions` → أكواد التتبع
+## الصفحات
+| الصفحة | عربي | English |
+|---|---|---|
+| V5 Business Hub | `/` | `/en` |
+| Northside & Arc (استلام فوري) | `/northside-arc` | `/en/northside-arc` |
+| Thank you (noindex) | `/thank-you` | `/en/thank-you` |
 
-## المتاح والأسعار
-`lib/units.ts` — من شيت المتاح. الكروت + الفلتر بتتبني منه أوتوماتيك.
-روابط إعلانات بتفتح الفلتر: `/?type=office#units` أو `/?type=shop#units`
+## قبل الرفع — `lib/site.ts`
+- `url` → الدومين النهائي · `agencyUrl` → موقع One Click · `gtmId` / `adsId` / `conversions`
 
-## الفورم
-زرارين: واتساب (رسالة جاهزة بالاسم والرقم ونوع الوحدة) أو اتصال، وبعدها /thank-you.
-كل كارت وحدة فيه "احجزها" بيفتح واتساب برقم الوحدة ومساحتها وسعرها.
+## الأسعار والمتاح
+- V5: `lib/units.ts` — فلتر بالرابط `?type=office` أو `?type=shop`
+- Northside & Arc: `lib/ready.ts` — الإجمالي = المساحة × سعر المتر + جراج 350,000 · فلتر `?project=northside` أو `?project=arc`
+
+## النصوص
+- V5: `lib/content.ts` · Northside & Arc: `lib/content-ready.ts` · الفورم/الخصوصية/الفوتر: `lib/ui.ts`
 
 ## التتبع
-dataLayer events: `lead_form`, `whatsapp_click`, `call_click` (+ `source`, `unit`).
+dataLayer: `lead_form`, `whatsapp_click`, `call_click` (+ `source`, `project`, `unit`, `page_language`)

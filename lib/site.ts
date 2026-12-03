@@ -3,15 +3,11 @@
 // ============================================================
 export const SITE = {
   // الدومين النهائي (بدون / في الآخر) — غيّره قبل الرفع
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://v5-smartvillage.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://naeem-smartvillage.com",
   brand: "Grandeur Spaces",
   phone: "01096478033",
   phoneIntl: "+201096478033",
   whatsapp: "201096478033",
-  project: "V5 Business Hub",
-  projectAr: "V5 بيزنس هب",
-  developer: "Naeem Developments",
-  developerAr: "نعيم للتطوير العقاري",
   // One Click credit (footer)
   agencyName: "One Click",
   agencyUrl: "https://oneclick.agency", // ← حط رابط موقع الوكالة الفعلي
@@ -25,12 +21,31 @@ export const SITE = {
   },
 };
 
+export type Lang = "ar" | "en";
+export type Project = "v5" | "ready";
+
 export const telLink = `tel:${SITE.phoneIntl}`;
 
-export function waLink(msg?: string) {
-  const text =
-    msg ??
-    "مرحبًا، أريد معرفة أسعار ومساحات V5 Business Hub – نعيم للتطوير العقاري بالقرية الذكية ونظام السداد.";
+/** مسار الصفحة حسب اللغة والمشروع */
+export const route = (lang: Lang, project: Project, sub = "") => {
+  const base = project === "v5" ? "" : "/northside-arc";
+  const p = `${base}${sub}`;
+  return lang === "ar" ? p || "/" : `/en${p}`;
+};
+
+const DEFAULT_MSG: Record<Project, Record<Lang, string>> = {
+  v5: {
+    ar: "مرحبًا، أريد معرفة أسعار ومساحات V5 Business Hub – نعيم للتطوير العقاري بالقرية الذكية ونظام السداد.",
+    en: "Hello, I'd like prices, available units and the payment plan for V5 Business Hub – Naeem Developments, Smart Village.",
+  },
+  ready: {
+    ar: "مرحبًا، أريد معرفة المكاتب المتاحة استلام فوري في Northside وArc Business Park – نعيم للتطوير العقاري بالقرية الذكية.",
+    en: "Hello, I'd like the ready-to-move offices available in Northside and Arc Business Park – Naeem Developments, Smart Village.",
+  },
+};
+
+export function waLink(msg?: string, lang: Lang = "ar", project: Project = "v5") {
+  const text = msg ?? DEFAULT_MSG[project][lang];
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
@@ -40,7 +55,7 @@ export function track(event: Ev, extra: Record<string, string> = {}) {
   if (typeof window === "undefined") return;
   const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void };
   w.dataLayer = w.dataLayer || [];
-  w.dataLayer.push({ event, project: "v5-business-hub", ...extra });
+  w.dataLayer.push({ event, page_language: document.documentElement.lang, ...extra });
   const map: Record<Ev, string> = {
     lead_form: SITE.conversions.form,
     whatsapp_click: SITE.conversions.whatsapp,
@@ -51,7 +66,4 @@ export function track(event: Ev, extra: Record<string, string> = {}) {
 }
 
 export const fmt = (n: number) => n.toLocaleString("en-US");
-export const mil = (n: number) => {
-  const v = n / 1_000_000;
-  return (Math.round(v * 100) / 100).toString();
-};
+export const mil = (n: number) => (Math.round((n / 1_000_000) * 100) / 100).toString();

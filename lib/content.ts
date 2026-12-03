@@ -1,5 +1,5 @@
-// كل نصوص الصفحة هنا — الكيوردز موزعة على العناوين والوصف والـ FAQ
-export const C = {
+// كل نصوص صفحة V5 هنا (عربي + إنجليزي) — الكيوردز موزعة على العناوين والوصف والـ FAQ
+const ar = {
   meta: {
     title: "V5 القرية الذكية | مكاتب إدارية ومحلات للبيع – نعيم للتطوير العقاري",
     description:
@@ -90,13 +90,199 @@ export const C = {
   cta: {
     title: "احجز مكتبك في V5 القرية الذكية قبل ما المتاح يخلص",
     sub: "مقدم 10% · 10% بعد سنة · 80% على 4 سنين · استلام 2027",
+    form: "احجز وحدتك في V5",
   },
-  popup: {
-    title: "المتاح في V5 بيخلص بسرعة",
-    sub: "سيب اسمك ورقمك ونبعتلك المساحات والأسعار ونظام السداد على الواتساب.",
+  hero2: {
+    delivery: "استلام 2027",
+    badges: [
+      { k: "down", l: "مقدم" },
+      { k: "years", l: "سنين تقسيط" },
+      { k: "from", l: "مليون – تبدأ من" },
+    ],
+    formKicker: (a: number) => `مساحات تبدأ من ${a} م²`,
+    formTitle: "اعرف المتاح وأسعار V5",
   },
-  disclosure:
-    "هذا الموقع يُدار بواسطة Grandeur Spaces كوسيط عقاري مستقل لأغراض التسويق والاستفسار، وليس الموقع الرسمي لشركة نعيم للتطوير العقاري (Naeem Developments). الأسماء والعلامات التجارية مملوكة لأصحابها.",
-  priceNote:
-    "الأسعار والمساحات المعروضة استرشادية حسب آخر شيت متاح، وقابلة للتغيير وفقًا لسياسة المطوّر وتوافر الوحدات وقت الحجز.",
+  stats: ["أصغر مساحة مكتب", "مقدم + بعد سنة", "على 4 سنين", "الاستلام"],
+  aboutBadge: "القرية الذكية",
+  aboutAlt: "V5 Business Hub القرية الذكية – مبنى مكاتب إدارية ومحلات من نعيم للتطوير العقاري",
+  units: {
+    kicker: "Availability & Prices",
+    title: "أسعار V5 القرية الذكية – المكاتب والمحلات المتاحة",
+    sub: "اختار نوع الوحدة وشوف المساحة والسعر والمقدم والقسط الشهري لكل وحدة متاحة دلوقتي.",
+    cats: [
+      { t: "مكاتب إدارية", alt: "مكاتب إدارية للبيع في القرية الذكية – V5" },
+      { t: "محلات تجارية", alt: "محلات للبيع في القرية الذكية – V5 Business Hub" },
+    ],
+    catLine: (a: number, ppm: string) => [`مساحات تبدأ من ${a} م²`, `سعر المتر من ${ppm} ج`],
+    from: "تبدأ من",
+    catFoot: (d: string, m: string) => [`مقدم ${d} ج`, `قسط شهري من ${m} ج`],
+  },
+  payment: {
+    kicker: "Payment Plan",
+    title: "نظام السداد في V5 – مكاتب بالتقسيط في القرية الذكية",
+    steps: [
+      { v: "10%", t: "مقدم", d: "عند التعاقد" },
+      { v: "10%", t: "بعد 12 شهر", d: "دفعة تانية بعد سنة من التعاقد" },
+      { v: "80%", t: "على 4 سنين", d: "أقساط على 48 شهر" },
+    ],
+    example: (a: number) => `مثال على مكتب ${a} م²`,
+    exLabels: ["المقدم 10%", "بعد سنة 10%", "القسط الشهري"],
+    exNote: (t: string) => `إجمالي الوحدة ${t} جنيه – القسط الشهري تقريبي لـ 80% على 48 شهر.`,
+    wa: "ابعتلي خطة السداد واتساب",
+  },
+  gallery: {
+    title: "صور V5 Business Hub",
+    alts: ["واجهة V5 الزجاجية – القرية الذكية", "مكاتب وواجهات V5 – مكاتب للبيع في القرية الذكية", "الممشى التجاري في V5 القرية الذكية", "مدخل V5 والمحلات التجارية"],
+  },
+  devCard: "المطوّر العقاري لمشروع V5 Business Hub – القرية الذكية",
+  crossSell: {
+    kicker: "Ready to Move",
+    title: "عايز مكتب استلام فوري؟",
+    body: "نعيم عندها مكاتب جاهزة للاستلام في Northside & Arc Business Park بالقرية الذكية – مقدم 25% والباقي على 12 أو 18 شهر.",
+    cta: "شوف مكاتب Northside & Arc",
+  },
 };
+
+const en: typeof ar = {
+  meta: {
+    title: "V5 Smart Village | Offices & Shops for Sale – Naeem Developments",
+    description:
+      "V5 Business Hub by Naeem Developments in Smart Village, Cairo–Alexandria Desert Road: administrative offices and retail shops for sale from 62 m², 10% down, 10% after one year and the balance over 4 years, delivery 2027.",
+    keywords: [
+      "V5 Smart Village",
+      "V5 Business Hub",
+      "Naeem Developments",
+      "offices for sale Smart Village",
+      "administrative offices Smart Village",
+      "shops for sale Smart Village",
+      "commercial units Smart Village",
+      "offices for sale Cairo Alexandria Desert Road",
+      "V5 القرية الذكية",
+    ],
+  },
+  nav: [
+    { href: "#about", label: "About V5" },
+    { href: "#units", label: "Prices & Units" },
+    { href: "#payment", label: "Payment Plan" },
+    { href: "#location", label: "Location" },
+    { href: "#developer", label: "Developer" },
+    { href: "#faq", label: "FAQ" },
+  ],
+  hero: {
+    kicker: "Smart Village – Cairo–Alexandria Desert Road",
+    title: "V5 Smart Village",
+    titleSub: "Offices & Retail Shops by Naeem Developments",
+    body: "Own your office or shop in V5 Business Hub, inside West Cairo's leading business community — 10% down, installments over 4 years, delivery 2027.",
+  },
+  about: {
+    kicker: "V5 Business Hub",
+    title: "A Modern Business Building in the Heart of Smart Village",
+    body: "V5 Business Hub is a commercial and administrative project by Naeem Developments inside Smart Village, with glass façades and a contemporary design — a commercial ground floor for shops, restaurants and cafés, and office floors with flexible areas for start-ups and regional headquarters.",
+    cards: [
+      { t: "Retail ground floor", d: "Shops and F&B units on the main promenade, from 71 m²." },
+      { t: "Office floors", d: "Offices from 62 m² up to 210 m² for every company size." },
+      { t: "Parking per unit", d: "A parking space with the unit, as per the availability sheet." },
+    ],
+  },
+  why: {
+    kicker: "Why V5?",
+    title: "Why Buy an Office in Smart Village?",
+    items: [
+      { icon: "Building2", t: "An established business hub", d: "Smart Village hosts telecom, tech and banking headquarters — real rental demand." },
+      { icon: "MapPin", t: "On the Desert Road", d: "On the Cairo–Alexandria Desert Road, close to Sheikh Zayed, 6th of October and the 26th of July Axis." },
+      { icon: "CalendarClock", t: "Delivery 2027", d: "A short wait before you can operate or lease your unit." },
+      { icon: "Wallet", t: "Easy payments", d: "10% down, 10% after one year and 80% over 4 years." },
+      { icon: "Store", t: "Commercial & admin", d: "Shops and restaurants on the ground floor, offices on the upper floors." },
+      { icon: "TrendingUp", t: "Invest & lease", d: "An office in an established business district holds its value and leases easily." },
+    ],
+  },
+  location: {
+    kicker: "Location",
+    title: "V5 in Smart Village – Cairo–Alexandria Desert Road",
+    body: "Smart Village is one of West Cairo's most important business districts, and V5's location makes it easy to reach from every direction.",
+    points: [
+      "Inside Smart Village on the Cairo–Alexandria Desert Road",
+      "Minutes from Sheikh Zayed and 6th of October City",
+      "Easy access from the 26th of July Axis and the Ring Road",
+      "Surrounded by major tech, telecom and banking headquarters",
+      "Close to the Grand Egyptian Museum and Sphinx Airport",
+      "A secured community with integrated management and services",
+    ],
+    mapTitle: "V5 Business Hub location – Smart Village",
+  },
+  developer: {
+    kicker: "Developer",
+    title: "Naeem Developments",
+    body: "Naeem Developments is the real estate arm of Naeem Holding, specialising in administrative and commercial projects inside Smart Village, where it develops several business parks.",
+    projects: ["V5 Business Hub", "Linx", "Arc", "Northside"],
+  },
+  faq: {
+    kicker: "FAQ",
+    title: "V5 Smart Village – Frequently Asked Questions",
+    items: [
+      { q: "Where is V5 Business Hub?", a: "V5 is inside Smart Village on the Cairo–Alexandria Desert Road, minutes from Sheikh Zayed and 6th of October." },
+      { q: "Who is the developer of V5?", a: "The project is developed by Naeem Developments, the real estate arm of Naeem Holding." },
+      { q: "What are V5 Smart Village prices?", a: "Offices start from about EGP 10.27 million for 62 m², and retail shops from about EGP 12.42 million for 71 m² (indicative prices, subject to availability)." },
+      { q: "What is the V5 payment plan?", a: "10% down payment, 10% after 12 months, and the remaining 80% over 4 years." },
+      { q: "When is delivery?", a: "Expected delivery is in 2027." },
+      { q: "Are there shops and restaurants for sale in V5?", a: "Yes — the ground floor is commercial, with shops from 71 m² and a 137 m² F&B unit." },
+      { q: "Does the unit come with parking?", a: "Yes, a parking space comes with the unit; details vary per unit in the availability sheet." },
+    ],
+  },
+  cta: {
+    title: "Book Your Office at V5 Smart Village Before It Sells Out",
+    sub: "10% down · 10% after 1 year · 80% over 4 years · Delivery 2027",
+    form: "Book your unit at V5",
+  },
+  hero2: {
+    delivery: "Delivery 2027",
+    badges: [
+      { k: "down", l: "Down payment" },
+      { k: "years", l: "Years to pay" },
+      { k: "from", l: "Million – from" },
+    ],
+    formKicker: (a: number) => `Units from ${a} m²`,
+    formTitle: "Get V5 availability & prices",
+  },
+  stats: ["Smallest office", "Down + after 1 year", "Over 4 years", "Delivery"],
+  aboutBadge: "Smart Village",
+  aboutAlt: "V5 Business Hub Smart Village – offices and shops by Naeem Developments",
+  units: {
+    kicker: "Availability & Prices",
+    title: "V5 Smart Village Prices – Available Offices & Shops",
+    sub: "Pick a unit type to see the area, price, down payment and monthly installment of every unit available now.",
+    cats: [
+      { t: "Offices", alt: "Offices for sale in Smart Village – V5" },
+      { t: "Retail Shops", alt: "Shops for sale in Smart Village – V5 Business Hub" },
+    ],
+    catLine: (a: number, ppm: string) => [`From ${a} m²`, `From EGP ${ppm}/m²`],
+    from: "Starting from",
+    catFoot: (d: string, m: string) => [`Down EGP ${d}`, `Monthly from EGP ${m}`],
+  },
+  payment: {
+    kicker: "Payment Plan",
+    title: "V5 Payment Plan – Offices in Installments in Smart Village",
+    steps: [
+      { v: "10%", t: "Down payment", d: "On contract" },
+      { v: "10%", t: "After 12 months", d: "Second payment one year after contract" },
+      { v: "80%", t: "Over 4 years", d: "48 monthly installments" },
+    ],
+    example: (a: number) => `Example: ${a} m² office`,
+    exLabels: ["10% down", "10% after 1 year", "Monthly"],
+    exNote: (t: string) => `Unit total EGP ${t} – monthly installment is approximate for 80% over 48 months.`,
+    wa: "Send me the payment plan",
+  },
+  gallery: {
+    title: "V5 Business Hub Gallery",
+    alts: ["V5 glass façade – Smart Village", "V5 offices and façades – offices for sale in Smart Village", "Retail promenade at V5 Smart Village", "V5 entrance and retail shops"],
+  },
+  devCard: "Developer of V5 Business Hub – Smart Village",
+  crossSell: {
+    kicker: "Ready to Move",
+    title: "Need an office you can move into now?",
+    body: "Naeem has ready-to-move offices in Northside and Arc Business Park in Smart Village — 25% down and the balance over 12 or 18 months.",
+    cta: "See Northside & Arc offices",
+  },
+};
+
+export const CONTENT = { ar, en };

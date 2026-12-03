@@ -9,8 +9,8 @@ export const SITE = {
   phoneIntl: "+201096478033",
   whatsapp: "201096478033",
   // One Click credit (footer)
-  agencyName: "One Click",
-  agencyUrl: "https://oneclick.agency", // ← حط رابط موقع الوكالة الفعلي
+  agencyName: "",
+  agencyUrl: "", // ← حط رابط موقع الوكالة الفعلي
   // Google Tag Manager / Google Ads — حط الأكواد هنا
   gtmId: "", // مثال: GTM-XXXXXXX
   adsId: "", // مثال: AW-XXXXXXXXXX

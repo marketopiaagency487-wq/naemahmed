@@ -4,8 +4,8 @@ import {
 import Header from "./Header";
 import LeadForm from "./LeadForm";
 import UnitsCatalog from "./UnitsCatalog";
-import { CallButton, WaButton } from "./Actions";
-import { CrossSell, Footer, Head, MapBox } from "./Parts";
+import { CallButton, HotlineButton, WaButton } from "./Actions";
+import { CrossSell, Footer, Head, MapBox, Tenants } from "./Parts";
 import { CONTENT } from "@/lib/content";
 import { SITE, fmt, mil, route, type Lang } from "@/lib/site";
 import { START, UNITS, plan } from "@/lib/units";
@@ -101,7 +101,7 @@ export default function V5Page({ lang }: { lang: Lang }) {
         {/* STATS */}
         <section className="bg-char">
           <div className="mx-auto grid max-w-7xl grid-cols-2 px-4 py-8 sm:px-6 lg:grid-cols-4">
-            {[`${START.officeArea} m²`, "10% + 10%", "80%", "2027"].map((v, i) => (
+            {[`${START.officeArea} – 1,028 m²`, "10% + 10%", "80%", "2027"].map((v, i) => (
               <div key={v} className="px-4 py-3 text-center">
                 <p className="font-latin text-3xl font-bold text-brand-2" dir="ltr">{v}</p>
                 <p className="mt-1 text-sm text-white/70">{C.stats[i]}</p>
@@ -274,6 +274,8 @@ export default function V5Page({ lang }: { lang: Lang }) {
           </div>
         </section>
 
+        <Tenants lang={lang} flush />
+
         <CrossSell lang={lang} href={route(lang, "ready")} img="/images/northside-facade.webp" c={C.crossSell} />
 
         {/* FAQ */}
@@ -305,6 +307,7 @@ export default function V5Page({ lang }: { lang: Lang }) {
               <div className="mt-8 flex flex-wrap gap-3">
                 <WaButton source="footer-cta" {...P} className="btn btn-wa px-7 py-3.5" />
                 <CallButton source="footer-cta" {...P} className="btn btn-ghost px-7 py-3.5" />
+                <HotlineButton source="footer-cta" {...P} className="btn btn-ghost px-7 py-3.5" />
               </div>
             </div>
             <div className="rounded-3xl bg-white p-6 shadow-2xl sm:p-8">

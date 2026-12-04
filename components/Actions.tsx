@@ -1,7 +1,7 @@
 "use client";
 
-import { MessageCircle, Phone } from "lucide-react";
-import { telLink, track, waLink, type Lang, type Project } from "@/lib/site";
+import { Headset, MessageCircle, Phone } from "lucide-react";
+import { SITE, hotlineLink, telLink, track, waLink, type Lang, type Project } from "@/lib/site";
 import { UI } from "@/lib/ui";
 
 type P = { source: string; lang: Lang; project: Project; className?: string; label?: string; msg?: string };
@@ -27,5 +27,13 @@ export function PrivacyLink({ lang, className = "" }: { lang: Lang; className?: 
     <button type="button" onClick={() => window.dispatchEvent(new Event("open-privacy"))} className={className}>
       {UI[lang].privacy}
     </button>
+  );
+}
+
+export function HotlineButton({ source, lang, project, className = "btn btn-ghost px-6 py-3" }: Omit<P, "label" | "msg">) {
+  return (
+    <a href={hotlineLink} onClick={() => track("call_click", { source: `${source}-hotline`, project })} className={className}>
+      <Headset className="h-5 w-5" /> {lang === "ar" ? "الخط الساخن" : "Hotline"} <span className="font-latin" dir="ltr">{SITE.hotline}</span>
+    </a>
   );
 }

@@ -3,7 +3,7 @@ const ar = {
   meta: {
     title: "V5 القرية الذكية | مكاتب إدارية ومحلات للبيع – نعيم للتطوير العقاري",
     description:
-      "V5 Business Hub من نعيم للتطوير العقاري في القرية الذكية على طريق مصر إسكندرية الصحراوي: مكاتب إدارية ومحلات تجارية للبيع بمساحات تبدأ من 62 م²، مقدم 10% و10% بعد سنة والباقي على 4 سنين، استلام 2027.",
+      "V5 Business Hub من نعيم للتطوير العقاري في القرية الذكية على طريق مصر إسكندرية الصحراوي: مكاتب إدارية ومحلات تجارية للبيع بمساحات من 62 م² حتى 1028 م²، مقدم 10% و10% بعد سنة والباقي على 4 سنين، استلام 2027.",
     keywords: [
       "V5 القرية الذكية",
       "V5 Business Hub",
@@ -38,7 +38,7 @@ const ar = {
     body: "V5 Business Hub مشروع تجاري إداري من نعيم للتطوير العقاري داخل القرية الذكية، بواجهات زجاجية وتصميم معاصر، ودور أرضي تجاري للمحلات والمطاعم والكافيهات، وأدوار إدارية بمساحات مرنة تناسب الشركات الناشئة والمقرات الإقليمية.",
     cards: [
       { t: "دور أرضي تجاري", d: "محلات ووحدات F&B على الممشى الرئيسي بمساحات من 71 م²." },
-      { t: "أدوار إدارية", d: "مكاتب من 62 م² لحد 210 م² تناسب كل أحجام الشركات." },
+      { t: "أدوار إدارية", d: "مكاتب من 62 م² لحد 1028 م² تناسب كل أحجام الشركات." },
       { t: "جراج لكل وحدة", d: "مكان ركن ضمن الوحدة حسب شيت المتاح." },
     ],
   },
@@ -81,6 +81,7 @@ const ar = {
       { q: "فين مكان V5 Business Hub؟", a: "V5 داخل القرية الذكية على طريق مصر إسكندرية الصحراوي، دقائق من الشيخ زايد و6 أكتوبر." },
       { q: "مين المطوّر العقاري لمشروع V5؟", a: "المشروع من نعيم للتطوير العقاري (Naeem Developments)، الذراع العقاري لمجموعة نعيم القابضة." },
       { q: "إيه أسعار مكاتب V5 القرية الذكية؟", a: "المكاتب الإدارية تبدأ من حوالي 10.27 مليون جنيه لمساحة 62 م²، والمحلات التجارية تبدأ من حوالي 12.42 مليون جنيه لمساحة 71 م² (أسعار استرشادية حسب المتاح)." },
+      { q: "إيه المساحات المتاحة في V5؟", a: "المساحات في V5 من 62 م² لحد 1028 م²، ما بين محلات ومطاعم في الدور الأرضي ومكاتب إدارية." },
       { q: "إيه نظام السداد في V5؟", a: "10% مقدم، و10% بعد 12 شهر، و80% الباقية على 4 سنين." },
       { q: "إمتى ميعاد الاستلام؟", a: "الاستلام المتوقع في 2027." },
       { q: "هل فيه محلات ومطاعم للبيع في V5؟", a: "أيوه، الدور الأرضي تجاري وفيه محلات من 71 م² ووحدة F&B بمساحة 137 م²." },
@@ -99,10 +100,10 @@ const ar = {
       { k: "years", l: "سنين تقسيط" },
       { k: "from", l: "مليون – تبدأ من" },
     ],
-    formKicker: (a: number) => `مساحات تبدأ من ${a} م²`,
+    formKicker: (a: number) => `مساحات من ${a} م² حتى 1028 م²`,
     formTitle: "اعرف المتاح وأسعار V5",
   },
-  stats: ["أصغر مساحة مكتب", "مقدم + بعد سنة", "على 4 سنين", "الاستلام"],
+  stats: ["المساحات", "مقدم + بعد سنة", "على 4 سنين", "الاستلام"],
   aboutBadge: "القرية الذكية",
   aboutAlt: "V5 Business Hub القرية الذكية – مبنى مكاتب إدارية ومحلات من نعيم للتطوير العقاري",
   units: {
@@ -147,7 +148,7 @@ const en: typeof ar = {
   meta: {
     title: "V5 Smart Village | Offices & Shops for Sale – Naeem Developments",
     description:
-      "V5 Business Hub by Naeem Developments in Smart Village, Cairo–Alexandria Desert Road: administrative offices and retail shops for sale from 62 m², 10% down, 10% after one year and the balance over 4 years, delivery 2027.",
+      "V5 Business Hub by Naeem Developments in Smart Village, Cairo–Alexandria Desert Road: administrative offices and retail shops for sale from 62 m² up to 1,028 m², 10% down, 10% after one year and the balance over 4 years, delivery 2027.",
     keywords: [
       "V5 Smart Village",
       "V5 Business Hub",
@@ -180,7 +181,7 @@ const en: typeof ar = {
     body: "V5 Business Hub is a commercial and administrative project by Naeem Developments inside Smart Village, with glass façades and a contemporary design — a commercial ground floor for shops, restaurants and cafés, and office floors with flexible areas for start-ups and regional headquarters.",
     cards: [
       { t: "Retail ground floor", d: "Shops and F&B units on the main promenade, from 71 m²." },
-      { t: "Office floors", d: "Offices from 62 m² up to 210 m² for every company size." },
+      { t: "Office floors", d: "Offices from 62 m² up to 1,028 m² for every company size." },
       { t: "Parking per unit", d: "A parking space with the unit, as per the availability sheet." },
     ],
   },
@@ -223,6 +224,7 @@ const en: typeof ar = {
       { q: "Where is V5 Business Hub?", a: "V5 is inside Smart Village on the Cairo–Alexandria Desert Road, minutes from Sheikh Zayed and 6th of October." },
       { q: "Who is the developer of V5?", a: "The project is developed by Naeem Developments, the real estate arm of Naeem Holding." },
       { q: "What are V5 Smart Village prices?", a: "Offices start from about EGP 10.27 million for 62 m², and retail shops from about EGP 12.42 million for 71 m² (indicative prices, subject to availability)." },
+      { q: "What unit sizes are available at V5?", a: "Areas range from 62 m² up to 1,028 m², including ground-floor shops and F&B units and administrative offices." },
       { q: "What is the V5 payment plan?", a: "10% down payment, 10% after 12 months, and the remaining 80% over 4 years." },
       { q: "When is delivery?", a: "Expected delivery is in 2027." },
       { q: "Are there shops and restaurants for sale in V5?", a: "Yes — the ground floor is commercial, with shops from 71 m² and a 137 m² F&B unit." },
@@ -241,10 +243,10 @@ const en: typeof ar = {
       { k: "years", l: "Years to pay" },
       { k: "from", l: "Million – from" },
     ],
-    formKicker: (a: number) => `Units from ${a} m²`,
+    formKicker: (a: number) => `Units from ${a} m² up to 1,028 m²`,
     formTitle: "Get V5 availability & prices",
   },
-  stats: ["Smallest office", "Down + after 1 year", "Over 4 years", "Delivery"],
+  stats: ["Unit sizes", "Down + after 1 year", "Over 4 years", "Delivery"],
   aboutBadge: "Smart Village",
   aboutAlt: "V5 Business Hub Smart Village – offices and shops by Naeem Developments",
   units: {

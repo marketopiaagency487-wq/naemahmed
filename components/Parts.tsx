@@ -45,6 +45,7 @@ export function Footer({ lang }: { lang: Lang }) {
           <div className="flex items-center gap-4">
             <PrivacyLink lang={lang} className="hover:text-brand-2" />
             <a href={`tel:${SITE.phoneIntl}`} dir="ltr" className="text-brand-2">{SITE.phone}</a>
+            <a href={`tel:${SITE.hotline}`} className="text-brand-2">{lang === "ar" ? "الخط الساخن" : "Hotline"} <span className="font-latin">{SITE.hotline}</span></a>
           </div>
         </div>
         <p className="text-center text-xs text-white/40" dir="ltr">
@@ -61,5 +62,43 @@ export function MapBox({ title, q }: { title: string; q: string }) {
     <div className="min-h-[360px] overflow-hidden rounded-3xl border border-white/10">
       <iframe title={title} src={`https://www.google.com/maps?q=${q}&z=14&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-full min-h-[360px] w-full grayscale-[30%]" />
     </div>
+  );
+}
+
+/* شركات موجودة في مشروعات نعيم — حط اللوجوهات في public/tenants/ واكتب المسار في logo */
+const TENANTS: { unit: string; name: string; logo?: string }[] = [
+  { unit: "F4", name: "EG BANK" },
+  { unit: "F3", name: "CIB" },
+  { unit: "B109", name: "SCHOOL KIN" },
+  { unit: "B143", name: "FAWRY" },
+];
+
+export function Tenants({ lang, flush = false }: { lang: Lang; flush?: boolean }) {
+  const ar = lang === "ar";
+  return (
+    <section className={`bg-white ${flush ? "pb-20 pt-0 sm:pb-24" : "py-16 sm:py-20"}`}>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <Head
+          kicker={ar ? "Our Tenants" : "Our Tenants"}
+          title={ar ? "شركات كبرى اختارت مشروعات نعيم في القرية الذكية" : "Leading Companies Already in Naeem's Smart Village Projects"}
+          sub={ar ? "بنوك وشركات مدفوعات وتعليم بتشتغل من مباني نعيم – دليل على قوة المكان والطلب على الإيجار." : "Banks, payments and education companies operate from Naeem buildings — proof of the location's strength and rental demand."}
+          center
+        />
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {TENANTS.map((t) => (
+            <div key={t.name} className="grid h-32 place-items-center rounded-3xl bg-sand p-5 text-center ring-1 ring-ink/5">
+              {t.logo ? (
+                <img src={t.logo} alt={t.name} loading="lazy" className="max-h-14 w-auto object-contain" />
+              ) : (
+                <div dir="ltr">
+                  <p className="font-latin text-2xl font-bold tracking-wide text-char">{t.name}</p>
+                  <p className="mt-1 font-latin text-sm font-semibold text-brand">{t.unit}</p>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

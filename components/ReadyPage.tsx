@@ -2,8 +2,8 @@ import { Building2, Check, ChevronDown, KeyRound, MapPin, TrendingUp, Wallet, ty
 import Header from "./Header";
 import LeadForm from "./LeadForm";
 import ReadyUnits from "./ReadyUnits";
-import { CallButton, WaButton } from "./Actions";
-import { CrossSell, Footer, Head, MapBox } from "./Parts";
+import { CallButton, HotlineButton, WaButton } from "./Actions";
+import { CrossSell, Footer, Head, MapBox, Tenants } from "./Parts";
 import { READY_CONTENT } from "@/lib/content-ready";
 import { SITE, fmt, mil, route, type Lang } from "@/lib/site";
 import { READY_START, READY_UNITS, price } from "@/lib/ready";
@@ -143,6 +143,8 @@ export default function ReadyPage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
+        <Tenants lang={lang} />
+
         {/* UNITS */}
         <section id="units" className="bg-white py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -157,7 +159,7 @@ export default function ReadyPage({ lang }: { lang: Lang }) {
           <img src="/images/arc-business-park.webp" alt="" aria-hidden loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-10" />
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Head kicker={C.payment.kicker} title={C.payment.title} light />
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 md:grid-cols-3">
               {C.payment.plans.map((p, i) => (
                 <div key={p.t} className="relative border border-white/10 bg-white/5 p-7 backdrop-blur">
                   <span className="absolute top-0 start-0 bg-brand px-3 py-1 font-latin text-sm font-bold text-white">0{i + 1}</span>
@@ -260,6 +262,7 @@ export default function ReadyPage({ lang }: { lang: Lang }) {
               <div className="mt-8 flex flex-wrap gap-3">
                 <WaButton source="footer-cta" {...P} className="btn btn-wa px-7 py-3.5" />
                 <CallButton source="footer-cta" {...P} className="btn btn-ghost px-7 py-3.5" />
+                <HotlineButton source="footer-cta" {...P} className="btn btn-ghost px-7 py-3.5" />
               </div>
             </div>
             <div className="rounded-3xl bg-white p-6 shadow-2xl sm:p-8">

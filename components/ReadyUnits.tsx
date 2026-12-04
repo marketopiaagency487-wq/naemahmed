@@ -15,7 +15,8 @@ function Card({ u, lang }: { u: ReadyUnit; lang: Lang }) {
   const [i, setI] = useState(0);
   const pl = plans[i];
   const total = price(u.area, pl.ppm);
-  const b = breakdown(total, pl.months);
+  const cash = pl.months === 0;
+  const b = breakdown(total, pl.months || 1);
   const msg = t.waMsg(NAME[u.project], u.id, u.area, fmt(total), pl.months);
 
   return (
@@ -38,7 +39,7 @@ function Card({ u, lang }: { u: ReadyUnit; lang: Lang }) {
       </div>
 
       {plans.length > 1 && (
-        <div className="mt-4 grid grid-cols-2 gap-1 rounded-full bg-white p-1 text-sm">
+        <div className={`mt-4 grid gap-1 rounded-full bg-white p-1 text-sm ${plans.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
           {plans.map((p, k) => (
             <button key={p.months} onClick={() => setI(k)} className={`rounded-full py-1.5 font-bold transition ${k === i ? "bg-char text-white" : "text-char/70"}`}>
               {t.months(p.months)}
@@ -50,10 +51,14 @@ function Card({ u, lang }: { u: ReadyUnit; lang: Lang }) {
       <p className="mt-4 text-xs text-ink/50">{t.total} · {t.months(pl.months)}</p>
       <p className="font-latin text-2xl font-bold text-char"><span dir="ltr">{fmt(total)}</span> <span className="text-sm font-medium text-ink/60">EGP</span></p>
 
-      <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-ink/10 pt-3 text-sm">
-        <div><dt className="text-xs text-ink/50">{t.down}</dt><dd className="font-latin font-semibold"><span dir="ltr">{fmt(b.down)}</span></dd></div>
-        <div><dt className="text-xs text-ink/50">{t.monthly}</dt><dd className="font-latin font-semibold"><span dir="ltr">{fmt(b.monthly)}</span></dd></div>
-      </dl>
+      {cash ? (
+        <p className="mt-3 border-t border-ink/10 pt-3 text-sm text-ink/60">{t.cashNote} · <span className="text-xs">{t.ppm}</span> <b className="font-latin text-char">{fmt(pl.ppm)}</b></p>
+      ) : (
+        <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-ink/10 pt-3 text-sm">
+          <div><dt className="text-xs text-ink/50">{t.down}</dt><dd className="font-latin font-semibold"><span dir="ltr">{fmt(b.down)}</span></dd></div>
+          <div><dt className="text-xs text-ink/50">{t.monthly}</dt><dd className="font-latin font-semibold"><span dir="ltr">{fmt(b.monthly)}</span></dd></div>
+        </dl>
+      )}
 
       <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
         <a href={waLink(msg, lang, "ready")} target="_blank" rel="noopener" onClick={() => track("whatsapp_click", { source: "unit-card", unit: u.id, project: "ready" })} className="btn btn-wa py-2.5 text-sm">

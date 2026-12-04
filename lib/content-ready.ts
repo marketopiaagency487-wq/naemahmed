@@ -3,7 +3,7 @@ const ar = {
   meta: {
     title: "مكاتب استلام فوري في القرية الذكية | Northside & Arc – نعيم للتطوير العقاري",
     description:
-      "مكاتب إدارية للبيع استلام فوري في القرية الذكية: Northside & Arc Business Park من نعيم للتطوير العقاري. مساحات تبدأ من 58 م²، مقدم 25% والباقي على 12 أو 18 شهر.",
+      "مكاتب إدارية للبيع استلام فوري في القرية الذكية: Northside & Arc Business Park من نعيم للتطوير العقاري. مساحات تبدأ من 58 م²، مقدم 25% والباقي على 12 أو 18 شهر، أو كاش بسعر 130 ألف للمتر.",
     keywords: [
       "مكاتب استلام فوري القرية الذكية",
       "نورث سايد القرية الذكية",
@@ -51,7 +51,7 @@ const ar = {
         body: "مبنى إداري بواجهات زجاجية وتصميم معماري مميز، محاط بمساحات خضراء وممرات مشاة، ومكاتب بمساحات صغيرة تناسب الشركات والعيادات الإدارية.",
         img: "/images/northside-smart-village.webp",
         alt: "Northside القرية الذكية – مكاتب إدارية استلام فوري من نعيم للتطوير العقاري",
-        points: ["مساحات من 58 م²", "مقدم 25% والباقي على 18 شهر", "مبنى قائم – استلام فوري"],
+        points: ["مساحات من 58 م²", "مقدم 25% والباقي على 18 شهر", "كاش بسعر 130 ألف للمتر", "مبنى قائم – استلام فوري"],
       },
       {
         key: "arc" as const,
@@ -60,14 +60,14 @@ const ar = {
         body: "بيزنس بارك بواجهة زجاجية منحنية وساحة داخلية مفتوحة، بمكاتب في الدور الأول ونظامين سداد حسب مدة التقسيط.",
         img: "/images/arc-courtyard.webp",
         alt: "Arc Business Park القرية الذكية – مكاتب للبيع استلام فوري",
-        points: ["مساحات من 83 م²", "مقدم 25% والباقي على 12 أو 18 شهر", "مبنى قائم – استلام فوري"],
+        points: ["مساحات من 83 م²", "مقدم 25% والباقي على 12 أو 18 شهر", "كاش بسعر 130 ألف للمتر", "مبنى قائم – استلام فوري"],
       },
     ],
   },
   units: {
     kicker: "Availability & Prices",
     title: "المكاتب المتاحة في Northside & Arc",
-    sub: "كل وحدة بسعرها الإجمالي (شامل الجراج) والمقدم والقسط الشهري. في Arc اختار مدة التقسيط وشوف السعر يتغيّر.",
+    sub: "كل وحدة بسعرها الإجمالي (شامل الجراج) والمقدم والقسط الشهري. اختار نظام السداد (تقسيط أو كاش) وشوف السعر يتغيّر.",
     tabs: { all: "الكل", northside: "Northside", arc: "Arc" },
     floor: "الدور",
     ppm: "المتر",
@@ -75,12 +75,13 @@ const ar = {
     total: "إجمالي السعر",
     down: "مقدم 25%",
     monthly: "قسط شهري",
-    months: (m: number) => `${m} شهر`,
+    months: (m: number) => (m ? `${m} شهر` : "كاش"),
+    cashNote: "دفعة واحدة",
     book: "احجزها",
     call: "اتصل",
     office: "مكتب إداري",
     waMsg: (p: string, id: string, a: number, total: string, m: number) =>
-      `مرحبًا، مهتم بمكتب ${a} م² (وحدة ${id}) في ${p} – القرية الذكية استلام فوري، بسعر ${total} جنيه على ${m} شهر. عايز أتأكد إنه لسه متاح.`,
+      `مرحبًا، مهتم بمكتب ${a} م² (وحدة ${id}) في ${p} – القرية الذكية استلام فوري، بسعر ${total} جنيه ${m ? `على ${m} شهر` : "كاش"}. عايز أتأكد إنه لسه متاح.`,
   },
   payment: {
     kicker: "Payment Plan",
@@ -88,6 +89,7 @@ const ar = {
     plans: [
       { t: "18 شهر", ppm: "150,000", d: "25% مقدم + 75% على 18 شهر", p: "Northside & Arc" },
       { t: "12 شهر", ppm: "140,000", d: "25% مقدم + 75% على 12 شهر", p: "Arc" },
+      { t: "كاش", ppm: "130,000", d: "دفعة واحدة بأقل سعر متر", p: "Northside & Arc" },
     ],
     ppmLabel: "سعر المتر",
     note: "سعر الجراج 350,000 جنيه مضاف على إجمالي كل وحدة.",
@@ -99,7 +101,7 @@ const ar = {
     items: [
       { icon: "KeyRound", t: "تستلم وتشتغل على طول", d: "مفيش انتظار سنين – المكتب جاهز للتشغيل أو التأجير." },
       { icon: "TrendingUp", t: "عائد إيجاري من أول يوم", d: "طلب مستمر على المكاتب من الشركات الموجودة في القرية الذكية." },
-      { icon: "Wallet", t: "تقسيط قصير ومريح", d: "25% مقدم والباقي على 12 أو 18 شهر." },
+      { icon: "Wallet", t: "تقسيط أو كاش", d: "25% مقدم والباقي على 12 أو 18 شهر، أو كاش بسعر 130 ألف للمتر." },
       { icon: "Building2", t: "مباني قائمة", d: "بتشوف المبنى والتشطيب بعينك قبل ما تحجز." },
     ],
   },
@@ -126,6 +128,7 @@ const ar = {
       { q: "إيه أسعار مكاتب Northside؟", a: "المكاتب تبدأ من حوالي 9.05 مليون جنيه لمساحة 58 م² (150 ألف للمتر على 18 شهر شامل الجراج)." },
       { q: "إيه أسعار مكاتب Arc Business Park؟", a: "تبدأ من حوالي 11.97 مليون جنيه لمساحة 83 م² على 12 شهر، أو 12.8 مليون على 18 شهر (شامل الجراج)." },
       { q: "إيه نظام السداد؟", a: "25% مقدم و75% على 18 شهر بسعر 150 ألف للمتر، أو على 12 شهر بسعر 140 ألف للمتر في Arc." },
+      { q: "إيه سعر المتر الكاش؟", a: "سعر المتر الكاش 130 ألف جنيه في Northside و Arc، والجراج 350 ألف جنيه مضاف على الإجمالي." },
       { q: "مين المطوّر؟", a: "المشروعين من نعيم للتطوير العقاري (Naeem Developments)." },
     ],
   },
@@ -146,7 +149,7 @@ const en: typeof ar = {
   meta: {
     title: "Ready-to-Move Offices in Smart Village | Northside & Arc – Naeem Developments",
     description:
-      "Ready-to-move administrative offices for sale in Smart Village: Northside and Arc Business Park by Naeem Developments. From 58 m², 25% down and the balance over 12 or 18 months.",
+      "Ready-to-move administrative offices for sale in Smart Village: Northside and Arc Business Park by Naeem Developments. From 58 m², 25% down and the balance over 12 or 18 months, or cash at EGP 130,000/m².",
     keywords: [
       "ready to move offices Smart Village",
       "Northside Smart Village",
@@ -193,7 +196,7 @@ const en: typeof ar = {
         body: "An administrative building with glass façades and a distinctive design, surrounded by landscaping and walkways, with compact offices suited to companies and admin practices.",
         img: "/images/northside-smart-village.webp",
         alt: "Northside Smart Village – ready-to-move offices by Naeem Developments",
-        points: ["Offices from 58 m²", "25% down, balance over 18 months", "Completed building – move in now"],
+        points: ["Offices from 58 m²", "25% down, balance over 18 months", "Cash at EGP 130,000/m²", "Completed building – move in now"],
       },
       {
         key: "arc" as const,
@@ -202,14 +205,14 @@ const en: typeof ar = {
         body: "A business park with a curved glass façade and an open inner courtyard, offering first-floor offices with two payment options.",
         img: "/images/arc-courtyard.webp",
         alt: "Arc Business Park Smart Village – ready-to-move offices for sale",
-        points: ["Offices from 83 m²", "25% down, balance over 12 or 18 months", "Completed building – move in now"],
+        points: ["Offices from 83 m²", "25% down, balance over 12 or 18 months", "Cash at EGP 130,000/m²", "Completed building – move in now"],
       },
     ],
   },
   units: {
     kicker: "Availability & Prices",
     title: "Available Offices in Northside & Arc",
-    sub: "Each unit with its total price (parking included), down payment and monthly installment. For Arc, switch the installment period to see the price change.",
+    sub: "Each unit with its total price (parking included), down payment and monthly installment. Switch between installments and cash to see the price change.",
     tabs: { all: "All", northside: "Northside", arc: "Arc" },
     floor: "Floor",
     ppm: "Per m²",
@@ -217,12 +220,13 @@ const en: typeof ar = {
     total: "Total price",
     down: "25% down",
     monthly: "Monthly",
-    months: (m: number) => `${m} months`,
+    months: (m: number) => (m ? `${m} months` : "Cash"),
+    cashNote: "One payment",
     book: "Book it",
     call: "Call",
     office: "Office",
     waMsg: (p: string, id: string, a: number, total: string, m: number) =>
-      `Hello, I'm interested in the ${a} m² office (unit ${id}) in ${p} – Smart Village, ready to move, at EGP ${total} over ${m} months. Is it still available?`,
+      `Hello, I'm interested in the ${a} m² office (unit ${id}) in ${p} – Smart Village, ready to move, at EGP ${total} ${m ? `over ${m} months` : "cash"}. Is it still available?`,
   },
   payment: {
     kicker: "Payment Plan",
@@ -230,6 +234,7 @@ const en: typeof ar = {
     plans: [
       { t: "18 months", ppm: "150,000", d: "25% down + 75% over 18 months", p: "Northside & Arc" },
       { t: "12 months", ppm: "140,000", d: "25% down + 75% over 12 months", p: "Arc" },
+      { t: "Cash", ppm: "130,000", d: "One payment at the lowest price per m²", p: "Northside & Arc" },
     ],
     ppmLabel: "Price per m²",
     note: "Parking (EGP 350,000) is added to each unit's total.",
@@ -241,7 +246,7 @@ const en: typeof ar = {
     items: [
       { icon: "KeyRound", t: "Move in right away", d: "No waiting years — the office is ready to operate or lease." },
       { icon: "TrendingUp", t: "Rental income from day one", d: "Steady demand for offices from companies already in Smart Village." },
-      { icon: "Wallet", t: "Short, easy installments", d: "25% down and the balance over 12 or 18 months." },
+      { icon: "Wallet", t: "Installments or cash", d: "25% down and the balance over 12 or 18 months, or cash at EGP 130,000/m²." },
       { icon: "Building2", t: "Completed buildings", d: "See the building and finishing with your own eyes before you book." },
     ],
   },
@@ -268,6 +273,7 @@ const en: typeof ar = {
       { q: "What are Northside office prices?", a: "Offices start from about EGP 9.05 million for 58 m² (EGP 150,000/m² over 18 months, parking included)." },
       { q: "What are Arc Business Park prices?", a: "From about EGP 11.97 million for 83 m² over 12 months, or EGP 12.8 million over 18 months (parking included)." },
       { q: "What is the payment plan?", a: "25% down and 75% over 18 months at EGP 150,000/m², or over 12 months at EGP 140,000/m² in Arc." },
+      { q: "What is the cash price per m²?", a: "The cash price is EGP 130,000/m² in both Northside and Arc, with parking (EGP 350,000) added to the total." },
       { q: "Who is the developer?", a: "Both projects are by Naeem Developments." },
     ],
   },

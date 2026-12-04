@@ -18,12 +18,16 @@ export const READY_UNITS: ReadyUnit[] = [
   { id: "B114", project: "arc", floor: { ar: "الأول", en: "1st" }, area: 93 },
 ];
 
-// أنظمة السداد: 25% مقدم والباقي 75% على 18 شهر (150 ألف/م) أو 12 شهر (140 ألف/م)
+// أنظمة السداد: 25% مقدم والباقي 75% على 18 شهر (150 ألف/م) أو 12 شهر (140 ألف/م) — أو كاش 130 ألف/م (months = 0)
 export const PLANS = {
-  northside: [{ months: 18, ppm: 150000 }],
+  northside: [
+    { months: 18, ppm: 150000 },
+    { months: 0, ppm: 130000 },
+  ],
   arc: [
     { months: 18, ppm: 150000 },
     { months: 12, ppm: 140000 },
+    { months: 0, ppm: 130000 },
   ],
 } as const;
 

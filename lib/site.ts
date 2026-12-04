@@ -5,12 +5,14 @@ export const SITE = {
   // الدومين النهائي (بدون / في الآخر) — غيّره قبل الرفع
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://naeem-smartvillage.com",
   brand: "Grandeur Spaces",
-  phone: "01096478033",
-  phoneIntl: "+201096478033",
-  whatsapp: "201096478033",
+  phone: "01055541846",
+  phoneIntl: "+201055541846",
+  whatsapp: "201055541846",
+  // الخط الساخن لنعيم
+  hotline: "16026",
   // One Click credit (footer)
-  agencyName: "",
-  agencyUrl: "", // ← حط رابط موقع الوكالة الفعلي
+  agencyName: "One Click",
+  agencyUrl: "https://oneclick.agency", // ← حط رابط موقع الوكالة الفعلي
   // Google Tag Manager / Google Ads — حط الأكواد هنا
   gtmId: "", // مثال: GTM-XXXXXXX
   adsId: "", // مثال: AW-XXXXXXXXXX
@@ -25,6 +27,7 @@ export type Lang = "ar" | "en";
 export type Project = "v5" | "ready";
 
 export const telLink = `tel:${SITE.phoneIntl}`;
+export const hotlineLink = `tel:${SITE.hotline}`;
 
 /** مسار الصفحة حسب اللغة والمشروع */
 export const route = (lang: Lang, project: Project, sub = "") => {

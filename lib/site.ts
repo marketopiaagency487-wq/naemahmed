@@ -3,7 +3,8 @@
 // ============================================================
 export const SITE = {
   // الدومين النهائي (بدون / في الآخر) — غيّره قبل الرفع
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://naeem-smartvillage.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://naemdevelopments.com 
+",
   brand: "Grandeur Spaces",
   phone: "01055541846",
   phoneIntl: "+201055541846",

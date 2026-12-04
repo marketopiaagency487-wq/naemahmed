@@ -11,8 +11,8 @@ export const SITE = {
   // الخط الساخن لنعيم
   hotline: "16026",
   // One Click credit (footer)
-  agencyName: "One Click",
-  agencyUrl: "https://oneclick.agency", // ← حط رابط موقع الوكالة الفعلي
+  agencyName: "",
+  agencyUrl: "", // ← حط رابط موقع الوكالة الفعلي
   // Google Tag Manager / Google Ads — حط الأكواد هنا
   gtmId: "", // مثال: GTM-XXXXXXX
   adsId: "", // مثال: AW-XXXXXXXXXX
